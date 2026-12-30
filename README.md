@@ -1,4 +1,4 @@
-# Homly — Multi-page website
+# Homly — home services 
 
 A minimalist, responsive website with separate Home, Services, Our Approach and Contact pages.
 
