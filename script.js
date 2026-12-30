@@ -1,0 +1,7 @@
+document.querySelectorAll('.menu').forEach(button=>button.addEventListener('click',()=>{const nav=document.querySelector('.nav');const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));}));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('open')));
+document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>button.parentElement.classList.toggle('open')));
+const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+const form=document.getElementById('enquiry');
+if(form){const requested=new URLSearchParams(location.search).get('service');if(requested){const select=document.getElementById('service');const option=[...select.options].find(o=>o.text.toLowerCase()===requested.toLowerCase());if(option)select.value=option.value;}
+form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent('Home service enquiry — '+d.get('service'));const body=encodeURIComponent(`Name: ${d.get('name')}\\nEmail: ${d.get('email')}\\nPhone: ${d.get('phone')}\\nService: ${d.get('service')}\\n\\nDetails:\\n${d.get('message')}`);document.querySelector('.status').textContent='Your email app should open with the enquiry ready to send.';location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;});}
